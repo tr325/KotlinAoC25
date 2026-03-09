@@ -1,12 +1,13 @@
 package com.tomrenner
 
-class Day1(private val input: String) {
+class Day1(private val input: String, private val modulus: Int) {
 
     fun part1(): Int {
-        TODO()
+        return modulus
     }
 
     fun part2(): Int {
-        TODO()
+        // TODO
+        return 0
     }
 }
