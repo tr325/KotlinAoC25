@@ -3,8 +3,7 @@ package com.tomrenner
 class Day1(private val modulus: Int) {
 
     companion object {
-        const val PART1_INPUT = "input/day1/part1.txt"
-        const val PART2_INPUT = "input/day1/part2.txt"
+        const val INPUT = "input/day1/input.txt"
         const val INITIAL = 50
     }
 
@@ -17,9 +16,9 @@ class Day1(private val modulus: Int) {
         }
     }
 
-    fun part1(): Int = countZeroIntermediateResults(Utils.readResource(PART1_INPUT).lines())
+    fun part1(): Int = countZeroIntermediateResults(Utils.readLines(INPUT))
 
-    fun part2(): Int = countZeroCrossings(Utils.readResource(PART1_INPUT).lines())
+    fun part2(): Int = countZeroCrossings(Utils.readLines(INPUT))
 
     fun countZeroIntermediateResults(lines: List<String>): Int =
         accumulateOverMoves(lines) { instruction, cur ->
