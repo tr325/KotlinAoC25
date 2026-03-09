@@ -1,5 +1,10 @@
 plugins {
 	kotlin("jvm") version "2.3.0"
+	application
+}
+
+application {
+	mainClass = "com.tomrenner.MainKt"
 }
 
 group = "com.tomrenner"

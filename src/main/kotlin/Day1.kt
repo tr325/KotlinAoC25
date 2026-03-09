@@ -3,8 +3,9 @@ package com.tomrenner
 class Day1(private val modulus: Int) {
 
     companion object {
-        const val PART1_INPUT = "day1/part1.txt"
-        const val PART2_INPUT = "day1/part2.txt"
+        const val PART1_INPUT = "input/day1/part1.txt"
+        const val PART2_INPUT = "input/day1/part2.txt"
+        const val INITIAL = 50
     }
 
     enum class Direction(val symbol: String) {
@@ -19,7 +20,7 @@ class Day1(private val modulus: Int) {
     fun part1(): Int = countZeroCrossings(Utils.readResource(PART1_INPUT).lines())
 
     fun countZeroCrossings(lines: List<String>): Int {
-        var current = 0
+        var current = INITIAL;
         var count = 0
         for (line in lines) {
             val (direction, amount) = splitOnFirstChar(line)
