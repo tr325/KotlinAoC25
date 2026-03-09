@@ -7,4 +7,7 @@ object Utils {
 
     fun readLines(day: String): List<String> =
         readInput(day).lines()
+
+    fun readResource(path: String): String =
+        Utils::class.java.getResource("/$path")!!.readText().trim()
 }

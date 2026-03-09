@@ -1,6 +1,11 @@
 package com.tomrenner
 
-class Day1(private val input: String, private val modulus: Int) {
+class Day1(private val modulus: Int) {
+
+    companion object {
+        const val PART1_INPUT = "day1/part1.txt"
+        const val PART2_INPUT = "day1/part2.txt"
+    }
 
     enum class Direction(val symbol: String) {
         RIGHT("R"),
@@ -11,8 +16,17 @@ class Day1(private val input: String, private val modulus: Int) {
         }
     }
 
-    fun part1(): Int {
-        return modulus
+    fun part1(): Int = countZeroCrossings(Utils.readResource(PART1_INPUT).lines())
+
+    fun countZeroCrossings(lines: List<String>): Int {
+        var current = 0
+        var count = 0
+        for (line in lines) {
+            val (direction, amount) = splitOnFirstChar(line)
+            current = applyMove(direction, amount, current)
+            if (current == 0) count++
+        }
+        return count
     }
 
     fun part2(): Int {
@@ -22,4 +36,10 @@ class Day1(private val input: String, private val modulus: Int) {
 
     fun splitOnFirstChar(line: String): Pair<Direction, Int> =
         Pair(Direction.fromSymbol(line.take(1)), line.drop(1).toInt())
+
+    fun applyMove(direction: Direction, amount: Int, current: Int): Int =
+        when (direction) {
+            Direction.RIGHT -> (current + amount) % modulus
+            Direction.LEFT -> ((current - amount) % modulus + modulus) % modulus
+        }
 }
