@@ -16,4 +16,10 @@ class Day1Test {
         val input = ""
         assertEquals(0, Day1(input, modulus = 1).part2())
     }
+
+    @Test
+    fun splitOnFirstChar() {
+        val result = Day1("", modulus = 1).splitOnFirstChar("R42")
+        assertEquals(Pair(Day1.Direction.RIGHT, 42), result)
+    }
 }
