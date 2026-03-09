@@ -15,4 +15,10 @@ class Day2 {
         // TODO
         return 0
     }
+
+    fun parseRanges(line: String): List<List<Int>> =
+        line.split(",").map { token ->
+            val (a, b) = token.split("-")
+            (a.toInt()..b.toInt()).toList()
+        }
 }
