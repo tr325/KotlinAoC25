@@ -13,7 +13,8 @@ class Day3Test {
 
     @Test
     fun part2() {
-        assertEquals(0L, Day3().part2())
+        // "1911111111111" -> 911111111111; sum of one line
+        assertEquals(911111111111L, Day3().findTotalOverrideJoltage(listOf("1911111111111")))
     }
 
     @Test
