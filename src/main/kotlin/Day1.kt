@@ -17,9 +17,14 @@ class Day1(private val modulus: Int) {
         }
     }
 
-    fun part1(): Int = countZeroCrossings(Utils.readResource(PART1_INPUT).lines())
+    fun part1(): Int = countZeroIntermediateResults(Utils.readResource(PART1_INPUT).lines())
 
-    fun countZeroCrossings(lines: List<String>): Int {
+    fun part2(): Int {
+        // TODO
+        return 0
+    }
+
+    fun countZeroIntermediateResults(lines: List<String>): Int {
         var current = INITIAL;
         var count = 0
         for (line in lines) {
@@ -30,9 +35,24 @@ class Day1(private val modulus: Int) {
         return count
     }
 
-    fun part2(): Int {
-        // TODO
-        return 0
+    fun countZeroCrossings(lines: List<String>): Int {
+        var current = INITIAL
+        var count = 0
+        var crossings = 0
+        for (line in lines) {
+            val (direction, amount) = splitOnFirstChar(line)
+            crossings = crossings + crossingsFromMove(direction, amount, current)
+            current = applyMove(direction, amount, current)
+        }
+        return crossings
+    }
+
+    fun crossingsFromMove(direction: Direction, amount: Int, current: Int): Int {
+        val distanceToZero = when (direction) {
+            Direction.RIGHT -> if (current == 0) modulus else modulus - current
+            Direction.LEFT  -> if (current == 0) modulus else current
+        }
+        return if (amount < distanceToZero) 0 else 1 + (amount - distanceToZero) / modulus
     }
 
     fun splitOnFirstChar(line: String): Pair<Direction, Int> =
