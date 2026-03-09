@@ -13,73 +13,36 @@ class Day1Test {
 
     @Test
     fun part2() {
-        assertEquals(0, Day1(modulus = 1).part2())
+        // INITIAL=50, modulus=100: R50 -> current=0 (1 crossing), L100 -> current=0 (1 crossing)
+        assertEquals(2, Day1(modulus = 100).countZeroCrossings(listOf("R50", "L100")))
     }
 
     @Test
     fun splitOnFirstChar() {
-        val result = Day1(modulus = 1).splitOnFirstChar("R42")
-        assertEquals(Pair(Day1.Direction.RIGHT, 42), result)
-    }
-
-    @Test
-    fun applyMoveRight() {
         val day1 = Day1(modulus = 10)
-        assertEquals(7, day1.applyMove(Day1.Direction.RIGHT, 4, 3))
+        assertEquals(Pair(Day1.Direction.RIGHT, 42), day1.splitOnFirstChar("R42"))
+        assertEquals(Pair(Day1.Direction.LEFT, 7), day1.splitOnFirstChar("L7"))
     }
 
     @Test
-    fun applyMoveRightWraps() {
+    fun applyMove() {
         val day1 = Day1(modulus = 10)
-        assertEquals(1, day1.applyMove(Day1.Direction.RIGHT, 8, 3))
+        assertEquals(7, day1.applyMove(Pair(Day1.Direction.RIGHT, 4), 3))
+        assertEquals(1, day1.applyMove(Pair(Day1.Direction.RIGHT, 8), 3)) // wraps
+        assertEquals(1, day1.applyMove(Pair(Day1.Direction.LEFT, 2), 3))
+        assertEquals(8, day1.applyMove(Pair(Day1.Direction.LEFT, 5), 3))  // wraps
     }
 
     @Test
-    fun applyMoveLeft() {
+    fun crossingsFromMove() {
         val day1 = Day1(modulus = 10)
-        assertEquals(1, day1.applyMove(Day1.Direction.LEFT, 2, 3))
-    }
-
-    @Test
-    fun applyMoveLeftWraps() {
-        val day1 = Day1(modulus = 10)
-        assertEquals(8, day1.applyMove(Day1.Direction.LEFT, 5, 3))
-    }
-
-    @Test
-    fun crossingsFromMoveRightNone() {
-        assertEquals(0, Day1(modulus = 10).crossingsFromMove(Day1.Direction.RIGHT, 4, 3))
-    }
-
-    @Test
-    fun crossingsFromMoveRightOne() {
-        assertEquals(1, Day1(modulus = 10).crossingsFromMove(Day1.Direction.RIGHT, 7, 3))
-    }
-
-    @Test
-    fun crossingsFromMoveRightTwo() {
-        assertEquals(2, Day1(modulus = 10).crossingsFromMove(Day1.Direction.RIGHT, 17, 3))
-    }
-
-    @Test
-    fun crossingsFromMoveLeftNone() {
-        assertEquals(0, Day1(modulus = 10).crossingsFromMove(Day1.Direction.LEFT, 2, 3))
-    }
-
-    @Test
-    fun crossingsFromMoveLeftOne() {
-        assertEquals(1, Day1(modulus = 10).crossingsFromMove(Day1.Direction.LEFT, 3, 3))
-    }
-
-    @Test
-    fun crossingsFromMoveLeftTwo() {
-        assertEquals(2, Day1(modulus = 10).crossingsFromMove(Day1.Direction.LEFT, 13, 3))
-    }
-
-    @Test
-    fun crossingsFromMoveFromZero() {
-        // starting at 0, next crossing is a full modulus away
-        assertEquals(1, Day1(modulus = 10).crossingsFromMove(Day1.Direction.RIGHT, 10, 0))
-        assertEquals(0, Day1(modulus = 10).crossingsFromMove(Day1.Direction.RIGHT, 9, 0))
+        assertEquals(0, day1.crossingsFromMove(Pair(Day1.Direction.RIGHT, 4), 3))  // doesn't reach 0
+        assertEquals(1, day1.crossingsFromMove(Pair(Day1.Direction.RIGHT, 7), 3))  // hits 0 once
+        assertEquals(2, day1.crossingsFromMove(Pair(Day1.Direction.RIGHT, 17), 3)) // hits 0 twice
+        assertEquals(0, day1.crossingsFromMove(Pair(Day1.Direction.LEFT, 2), 3))   // doesn't reach 0
+        assertEquals(1, day1.crossingsFromMove(Pair(Day1.Direction.LEFT, 3), 3))   // hits 0 once
+        assertEquals(2, day1.crossingsFromMove(Pair(Day1.Direction.LEFT, 13), 3))  // hits 0 twice
+        assertEquals(1, day1.crossingsFromMove(Pair(Day1.Direction.RIGHT, 10), 0)) // from 0, full modulus away
+        assertEquals(0, day1.crossingsFromMove(Pair(Day1.Direction.RIGHT, 9), 0))  // from 0, just short
     }
 }

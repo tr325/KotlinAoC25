@@ -19,48 +19,46 @@ class Day1(private val modulus: Int) {
 
     fun part1(): Int = countZeroIntermediateResults(Utils.readResource(PART1_INPUT).lines())
 
-    fun part2(): Int {
-        // TODO
-        return 0
-    }
+    fun part2(): Int = countZeroCrossings(Utils.readResource(PART1_INPUT).lines())
 
-    fun countZeroIntermediateResults(lines: List<String>): Int {
-        var current = INITIAL;
-        var count = 0
-        for (line in lines) {
-            val (direction, amount) = splitOnFirstChar(line)
-            current = applyMove(direction, amount, current)
-            if (current == 0) count++
+    fun countZeroIntermediateResults(lines: List<String>): Int =
+        accumulateOverMoves(lines) { instruction, cur ->
+            if (applyMove(instruction, cur) == 0) 1 else 0
         }
-        return count
-    }
 
-    fun countZeroCrossings(lines: List<String>): Int {
-        var current = INITIAL
-        var count = 0
-        var crossings = 0
-        for (line in lines) {
-            val (direction, amount) = splitOnFirstChar(line)
-            crossings = crossings + crossingsFromMove(direction, amount, current)
-            current = applyMove(direction, amount, current)
+    fun countZeroCrossings(lines: List<String>): Int =
+        accumulateOverMoves(lines) { instruction, cur ->
+            crossingsFromMove(instruction, cur)
         }
-        return crossings
-    }
 
-    fun crossingsFromMove(direction: Direction, amount: Int, current: Int): Int {
+    fun crossingsFromMove(move: Pair<Direction, Int>, current: Int): Int {
+        val (direction, magnitude) = move
         val distanceToZero = when (direction) {
             Direction.RIGHT -> if (current == 0) modulus else modulus - current
             Direction.LEFT  -> if (current == 0) modulus else current
         }
-        return if (amount < distanceToZero) 0 else 1 + (amount - distanceToZero) / modulus
+        return if (magnitude < distanceToZero) 0 else 1 + (magnitude - distanceToZero) / modulus
+    }
+
+    fun applyMove(move: Pair<Direction, Int>, current: Int): Int {
+        val (direction, magnitude) = move
+        return when (direction) {
+            Direction.RIGHT -> (current + magnitude) % modulus
+            Direction.LEFT -> ((current - magnitude) % modulus + modulus) % modulus
+        }
     }
 
     fun splitOnFirstChar(line: String): Pair<Direction, Int> =
         Pair(Direction.fromSymbol(line.take(1)), line.drop(1).toInt())
 
-    fun applyMove(direction: Direction, amount: Int, current: Int): Int =
-        when (direction) {
-            Direction.RIGHT -> (current + amount) % modulus
-            Direction.LEFT -> ((current - amount) % modulus + modulus) % modulus
+    private fun accumulateOverMoves(lines: List<String>, accumulate: (Pair<Direction, Int>, Int) -> Int): Int {
+        var current = INITIAL
+        var total = 0
+        for (line in lines) {
+            val instruction = splitOnFirstChar(line)
+            total += accumulate(instruction, current)
+            current = applyMove(instruction, current)
         }
+        return total
+    }
 }
